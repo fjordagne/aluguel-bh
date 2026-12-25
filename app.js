@@ -44,6 +44,7 @@ try { S.me = localStorage.getItem("aluguel-eu") || ""; S.cmp = JSON.parse(localS
 const saveUi = () => { try { localStorage.setItem("aluguel-ui", JSON.stringify({rview: S.rview, sort: $("#sort").value, price: $("#price").value})); localStorage.setItem("aluguel-cmp", JSON.stringify(S.cmp)); } catch {} };
 try { S.prevVisit = +localStorage.getItem("aluguel-visita") || 0; localStorage.setItem("aluguel-visita", String(Date.now())); } catch {}
 const shared = () => S.mode === "compartilhado";
+let LMap = null, LLayer = null, leafletP = null;
 
 /* ---------- abas ---------- */
 const TABS = ["anuncios","ranking","mapa"];
@@ -279,7 +280,7 @@ function renderRank(){
   watchImgs(box);
 }
 $("#rview").addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (!b) return; S.rview = b.dataset.v; saveUi(); renderRank(); });
-function render(){ drawChips(); renderGrid(); renderRank(); if (S.mapOn) drawMap(); }
+function render(){ drawChips(); renderGrid(); renderRank(); if (S.mapOn) drawMap(!S.mapFitted); }
 
 /* ---------- arrastar no ranking ---------- */
 {
@@ -444,12 +445,11 @@ $("#cmp-close").addEventListener("click", () => { $("#cmp").close(); });
 $("#cmp").addEventListener("close", () => { if (history.state?.cmp) history.back(); });
 
 /* ---------- mapa ---------- */
-let LMap = null, LLayer = null, leafletP = null;
 function loadLeaflet(){
   if (leafletP) return leafletP;
   leafletP = new Promise((ok, bad) => {
-    const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"; css.crossOrigin = ""; document.head.appendChild(css);
-    const s = document.createElement("script"); s.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"; s.crossOrigin = ""; s.onload = () => ok(window.L); s.onerror = bad; document.head.appendChild(s);
+    const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"; document.head.appendChild(css);
+    const s = document.createElement("script"); s.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"; s.onload = () => ok(window.L); s.onerror = bad; document.head.appendChild(s);
   });
   return leafletP;
 }
@@ -483,6 +483,7 @@ function drawMap(fit){
     m.addTo(LLayer); pts.push([l.lat, l.lng]);
   }
   $("#mapcount").textContent = arr.length ? plural(arr.length, "imóvel", "imóveis") + " no mapa" : "Nenhum imóvel com esses filtros";
+  if (fit && pts.length) S.mapFitted = true;
   if (fit && pts.length) LMap.fitBounds(L.latLngBounds([...pts, NS, WORK]).pad(0.08), {maxZoom: 14});
 }
 $("#map").addEventListener("click", e => { const b = e.target.closest("[data-goto]"); if (b) gotoListing(b.dataset.goto); });
