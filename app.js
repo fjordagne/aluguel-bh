@@ -336,8 +336,23 @@ async function loadBase(){
   for (const l of j.anuncios || []) if (l && l.id) S.base.set(l.id, l);
 }
 function validConfig(c){ return c && typeof c === "object" && typeof c.apiKey === "string" && typeof c.projectId === "string" && c.apiKey && c.projectId; }
+// Lê o bloco firebaseConfig de config.js mesmo que tenham colado o trecho inteiro do Firebase
+// (com linhas "import", que impedem o arquivo de rodar como script comum).
+async function readConfig(){
+  if (validConfig(window.FIREBASE_CONFIG)) return window.FIREBASE_CONFIG;
+  try {
+    const txt = await (await fetch("config.js", {cache: "no-cache"})).text();
+    for (const m of txt.matchAll(/firebaseConfig\s*=\s*\{([^}]*)\}/g)) {
+      const cfg = {};
+      for (const [, k, v] of m[1].matchAll(/([A-Za-z]+)\s*:\s*["']([^"']*)["']/g)) cfg[k] = v;
+      if (validConfig(cfg)) return cfg;
+    }
+    return null;
+  } catch { return null; }
+}
 async function connect(){
-  const cfg = window.FIREBASE_CONFIG;
+  const cfg = await readConfig();
+  window.FIREBASE_CONFIG = cfg;
   if (!validConfig(cfg)) return false;
   const [A, F] = await Promise.all([import(SDK + "firebase-app.js"), import(SDK + "firebase-firestore.js")]);
   const app = A.initializeApp(cfg);
