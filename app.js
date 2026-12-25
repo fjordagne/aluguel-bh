@@ -56,7 +56,7 @@ function route(){
   document.body.classList.toggle("on-map", r === "mapa");
   if (r === "mapa") openMap();
 }
-addEventListener("hashchange", () => { if (/^#(anuncios|ranking|mapa)?$/.test(location.hash) || !location.hash) { route(); if (!S.jump) scrollTo(0, 0); } }); route();
+addEventListener("hashchange", () => { if (/^#(anuncios|ranking|mapa)?$/.test(location.hash) || !location.hash) { route(); if (Date.now() > (S.jumpUntil || 0)) scrollTo(0, 0); } }); route();
 $("#fbtn").addEventListener("click", () => { const o = $("#filters").classList.toggle("open"); $("#fbtn").setAttribute("aria-expanded", String(o)); if (o) { if (tab() === "ranking") location.hash = "#anuncios"; $("#q").focus(); } });
 document.addEventListener("click", e => { const m = $("#menu"); if (m.open && !m.contains(e.target)) m.open = false; });
 
@@ -490,8 +490,8 @@ $("#map").addEventListener("click", e => { const b = e.target.closest("[data-got
 function gotoListing(id){
   const l = S.listings.get(id); if (!l) return;
   if (!visible().includes(l)) { S.color = colorOf(id) === "vermelho" ? "vermelho" : "todos"; $("#q").value = ""; $("#price").value = "99999"; saveUi(); drawChips(); }
-  S.jump = true; location.hash = "#anuncios"; route(); renderGrid();
-  requestAnimationFrame(() => { const el = $(`#grid .card[data-id="${CSS.escape(id)}"]`); if (el) { el.scrollIntoView({block: "center", behavior: "smooth"}); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1600); } S.jump = false; });
+  S.jumpUntil = Date.now() + 1200; location.hash = "#anuncios"; route(); renderGrid();
+  setTimeout(() => { const el = $(`#grid .card[data-id="${CSS.escape(id)}"]`); if (el) { el.scrollIntoView({block: "start", behavior: "smooth"}); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1600); } }, 80);
 }
 
 /* ---------- fotos enviadas pelo celular ---------- */
