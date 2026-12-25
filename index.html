@@ -93,7 +93,7 @@ details.nt textarea{width:100%;min-height:70px;border:1.5px solid var(--line);bo
 .rt span{font-size:14px;color:var(--mute)}
 .rctl{display:flex;gap:4px;flex-wrap:wrap;justify-content:end}
 .rctl button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:none;font-size:18px}
-@media(max-width:560px){.rrow{grid-template-columns:auto minmax(0,1fr) auto}.rth{display:none}.rn{font-size:24px;width:32px}}
+@media(max-width:560px){.rrow{grid-template-columns:auto 64px minmax(0,1fr);gap:10px}.rrow .rctl{grid-column:1/-1;justify-content:end}.rrow .rth{width:64px;height:56px}.rn{font-size:24px;width:32px}}
 dialog{border:0;border-radius:14px;background:var(--panel);color:var(--ink);padding:0;width:min(560px,94vw);max-height:90vh}
 dialog::backdrop{background:rgba(0,0,0,.5)}
 dialog form{padding:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -104,6 +104,20 @@ dialog input,dialog textarea,dialog select{min-height:44px;border:1.5px solid va
 dialog .row{grid-column:1/-1;display:flex;gap:8px;justify-content:end;flex-wrap:wrap}
 .ghost{background:none;border:1.5px solid var(--line);border-radius:10px;padding:10px 16px;min-height:44px}
 .upl{font-size:14px;border:1.5px dashed var(--line);background:none;border-radius:999px;padding:8px 12px;min-height:44px}
+/* filtro fixo no topo, ranking com cartões */
+.bar.fbar{position:sticky;top:0;z-index:5;background:var(--bg);margin:0 -16px;padding:10px 16px 8px}
+.d-cor{background:conic-gradient(var(--yel) 0 33%,var(--mag) 0 66%,var(--red) 0)}
+button.stat,a.stat{all:unset;cursor:pointer;display:block;border-radius:8px;padding:2px 4px;margin:-2px -4px}
+button.stat:focus-visible,a.stat:focus-visible{outline:3px solid var(--mag)}
+.stat.y b{color:var(--yel)}.stat.m b{color:#ff4fb3}
+.rgrid{list-style:none;margin:0;padding:0 0 40px}
+.rgrid>li{display:flex}.rgrid>li>.card{flex:1}
+.rgrid>.empty{grid-column:1/-1}
+.rhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;background:var(--btn);color:var(--btnink)}
+.rhead .rn{font-size:26px;width:auto;text-align:left;padding-left:4px}
+.rhead .rctl button{border-color:currentColor;color:inherit}
+.rhead .rctl button:disabled{opacity:.35}
+.rrow img.rth{cursor:zoom-in}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 .ph img{cursor:zoom-in}
 #lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center}
@@ -156,7 +170,7 @@ header .wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(
   <div id="msg"></div>
 
   <section id="v-anuncios">
-    <div class="bar">
+    <div class="bar fbar" id="fbar">
       <div class="chips" id="fcolor" role="group" aria-label="Filtrar por cor"></div>
     </div>
     <div class="bar">
@@ -180,7 +194,10 @@ header .wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(
   </section>
 
   <section id="v-ranking" hidden>
-    <p class="note" style="margin-top:16px">Seu ranking é separado das cores. Use “+ Ranking” num anúncio para colocá-lo aqui, e as setas para mudar a ordem.</p>
+    <div class="bar fbar">
+      <div class="chips" id="rview" role="group" aria-label="Como mostrar o ranking"><button class="chip" type="button" data-v="fotos" aria-pressed="true">Com fotos e detalhes</button><button class="chip" type="button" data-v="compacto" aria-pressed="false">Lista compacta</button></div>
+    </div>
+    <p class="note">Seu ranking é separado das cores. Use “+ Ranking” num anúncio para colocá-lo aqui, e as setas para mudar a ordem.</p>
     <ol class="rlist" id="rlist"></ol>
   </section>
 </main>

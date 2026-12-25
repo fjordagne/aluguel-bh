@@ -13,10 +13,10 @@ const COLORS = [["amarelo","Amarelo","Viável"],["magenta","Magenta","2ª priori
 
 const S = {
   base: new Map(), remote: new Map(), listings: new Map(), marks: new Map(), ranking: [],
-  lastRun: null, remoteRun: null, color: "todos", fs: null, F: null, mode: "carregando", loaded: false
+  lastRun: null, remoteRun: null, color: "todos", rview: "fotos", fs: null, F: null, mode: "carregando", loaded: false
 };
-try { const f = JSON.parse(localStorage.getItem("aluguel-ui") || "{}"); if (f.color) S.color = f.color; if (f.sort) $("#sort").value = f.sort; if (f.price) $("#price").value = f.price; } catch {}
-const saveUi = () => { try { localStorage.setItem("aluguel-ui", JSON.stringify({color: S.color, sort: $("#sort").value, price: $("#price").value})); } catch {} };
+try { const f = JSON.parse(localStorage.getItem("aluguel-ui") || "{}"); if (f.color) S.color = f.color; if (f.rview === "compacto") S.rview = "compacto"; if (f.sort) $("#sort").value = f.sort; if (f.price) $("#price").value = f.price; } catch {}
+const saveUi = () => { try { localStorage.setItem("aluguel-ui", JSON.stringify({color: S.color, rview: S.rview, sort: $("#sort").value, price: $("#price").value})); } catch {} };
 const shared = () => S.mode === "compartilhado";
 
 /* ---------- abas ---------- */
@@ -57,14 +57,16 @@ function merge(){
 
 /* ---------- filtros ---------- */
 function drawChips(){
-  const counts = {todos:0, sem:0, amarelo:0, magenta:0, vermelho:0};
-  for (const l of S.listings.values()) { const c = S.marks.get(l.id)?.color; if (c === "vermelho") counts.vermelho++; else { counts.todos++; counts[c || "sem"]++; } }
-  const items = [["todos","Todos",""],["sem","Sem cor","d-none"],["amarelo","Amarelo","d-amarelo"],["magenta","Magenta","d-magenta"],["vermelho","Descartados","d-vermelho"]];
+  const counts = {todos:0, comcor:0, sem:0, amarelo:0, magenta:0, vermelho:0};
+  for (const l of S.listings.values()) { const c = S.marks.get(l.id)?.color; if (c) counts.comcor++; if (c === "vermelho") counts.vermelho++; else { counts.todos++; counts[c || "sem"]++; } }
+  const items = [["todos","Todos",""],["comcor","Com cor","d-cor"],["amarelo","Amarelo","d-amarelo"],["magenta","Magenta","d-magenta"],["sem","Sem cor","d-none"],["vermelho","Descartados","d-vermelho"]];
   $("#fcolor").innerHTML = items.map(([k,l,d]) => `<button class="chip" data-f="${k}" aria-pressed="${S.color===k}">${d?`<span class="dot ${d}"></span>`:""}${l} <span>${counts[k]}</span></button>`).join("");
   const nRank = S.ranking.filter(id => S.listings.has(id)).length;
-  $("#stats").innerHTML = `<div class="stat"><b>${counts.todos}</b><span>na lista</span></div><div class="stat y"><b>${counts.amarelo}</b><span>amarelos</span></div><div class="stat m"><b>${counts.magenta}</b><span>magenta</span></div><div class="stat"><b>${nRank}</b><span>no ranking</span></div>`;
+  $("#stats").innerHTML = `<button class="stat" data-f="todos" type="button"><b>${counts.todos}</b><span>na lista</span></button><button class="stat y" data-f="amarelo" type="button"><b>${counts.amarelo}</b><span>amarelos</span></button><button class="stat m" data-f="magenta" type="button"><b>${counts.magenta}</b><span>magenta</span></button><a class="stat" href="#ranking"><b>${nRank}</b><span>no ranking</span></a>`;
 }
-$("#fcolor").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; S.color = b.dataset.f; saveUi(); render(); });
+function pickColor(f){ S.color = f; saveUi(); if (location.hash === "#ranking") location.hash = "#anuncios"; render(); }
+$("#fcolor").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; pickColor(b.dataset.f); });
+$("#stats").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; pickColor(b.dataset.f); scrollTo({top: $("#fbar").offsetTop, behavior: "smooth"}); });
 for (const id of ["#q","#price","#sort"]) $(id).addEventListener("input", () => { saveUi(); renderGrid(); });
 
 function visible(){
@@ -72,6 +74,7 @@ function visible(){
   let arr = [...S.listings.values()].filter(l => {
     const c = S.marks.get(l.id)?.color || "";
     if (S.color === "vermelho") { if (c !== "vermelho") return false; }
+    else if (S.color === "comcor") { if (!c) return false; }
     else { if (c === "vermelho") return false; if (S.color === "sem" && c) return false; if ((S.color === "amarelo" || S.color === "magenta") && c !== S.color) return false; }
     if (typeof l.total === "number" && l.total > max) return false;
     if (q && ![l.title,l.bairro,l.cidade,l.site,l.tipo,l.descricao].join(" ").toLowerCase().includes(q)) return false;
@@ -82,6 +85,10 @@ function visible(){
   else if (sort === "ns") arr.sort((a,b) => n(a.distNs) - n(b.distNs));
   else if (sort === "work") arr.sort((a,b) => n(a.distWork) - n(b.distWork));
   else arr.sort((a,b) => String(b.addedAt||"").localeCompare(String(a.addedAt||"")) || n(a.total) - n(b.total));
+  // Os que já têm cor vêm primeiro: amarelo, magenta, depois vermelho e os sem cor (a ordem escolhida vale dentro de cada grupo).
+  const ord = {amarelo: 0, magenta: 1, vermelho: 2};
+  const co = l => ord[S.marks.get(l.id)?.color] ?? 3;
+  arr.sort((a,b) => co(a) - co(b));
   return arr;
 }
 
@@ -107,13 +114,14 @@ async function resolve(k){ return k.startsWith("fs:") ? loadFs(k) : k; }
 function isNew(l){ if (l.source !== "busca" || !l.addedAt) return false; return Date.now() - Date.parse(l.addedAt) < 2*864e5; }
 
 /* ---------- cartão ---------- */
-function cardHtml(l){
+function cardHtml(l, rank){
   const m = S.marks.get(l.id) || {}, c = m.color || "", ph = photoKeys(l), inR = S.ranking.includes(l.id);
   const costs = [["Aluguel",l.aluguel],["Condomínio",l.condominio],["IPTU",l.iptu],["Seguro incêndio",l.seguro],["Taxa de serviço",l.taxa],["Taxas e outros",l.outros]]
     .filter(([,v]) => typeof v === "number" && v > 0).map(([k,v]) => `<span>${k} <i>${esc(brl(v))}</i></span>`).join("");
   const facts = [l.tipo, l.quartos != null ? `${l.quartos} quarto${l.quartos==1?"":"s"}` : "", l.banheiros != null ? `${l.banheiros} banheiro${l.banheiros==1?"":"s"}` : "", l.area ? `${l.area} m²` : "", l.vagas ? `${l.vagas} vaga${l.vagas==1?"":"s"}` : "", l.comodos ? `${l.comodos} cômodos` : ""].filter(Boolean).map(esc).join(" · ");
   const url = safeUrl(l.url);
-  return `<article class="card ${c?"c-"+esc(c):""}" data-id="${esc(l.id)}">
+  const rhead = rank ? `<div class="rhead"><span class="rn">${rank.i+1}º</span><div class="rctl"><button data-r="up" aria-label="Subir no ranking"${rank.i===0?" disabled":""}>↑</button><button data-r="down" aria-label="Descer no ranking"${rank.i===rank.n-1?" disabled":""}>↓</button><button data-r="rm" aria-label="Tirar do ranking">✕</button></div></div>` : "";
+  return `<article class="card ${c?"c-"+esc(c):""}" data-id="${esc(l.id)}">${rhead}
     <div class="ph">${ph.length ? `<div class="sc">${ph.map((k,i) => `<img ${imgAttr(k)} data-k="${esc(k)}" alt="Foto ${i+1} de ${esc(l.title)}" loading="lazy" decoding="async">`).join("")}</div>${ph.length>1?`<button class="nav prev" data-a="prev" aria-label="Foto anterior">‹</button><button class="nav next" data-a="next" aria-label="Próxima foto">›</button><span class="cnt">1/${ph.length}</span>`:""}` : `<div class="none">Sem fotos salvas${url?" · veja no anúncio":""}</div>`}
       <div class="badges">${isNew(l)?`<span class="badge new">Novo</span>`:""}${l.site?`<span class="badge">${esc(l.site)}</span>`:""}</div></div>
     <div class="body">
@@ -129,7 +137,7 @@ function cardHtml(l){
       <div class="acts">
         ${COLORS.map(([k,l2,t]) => `<button class="cbtn" data-a="color" data-c="${k}" aria-pressed="${c===k}" title="${l2}: ${t}" aria-label="${l2}: ${t}"><span class="dot d-${k}"></span></button>`).join("")}
         ${shared() ? `<button class="upl" data-a="photo" type="button">+ Foto</button>` : ""}
-        <button class="rk" data-a="rank" aria-pressed="${inR}">${inR ? "No ranking #" + (S.ranking.indexOf(l.id)+1) : "+ Ranking"}</button>
+        ${rank ? "" : `<button class="rk" data-a="rank" aria-pressed="${inR}">${inR ? "No ranking #" + (S.ranking.indexOf(l.id)+1) : "+ Ranking"}</button>`}
       </div>
     </div></article>`;
 }
@@ -137,7 +145,7 @@ function cardHtml(l){
 function renderGrid(){
   if (!S.loaded) return;
   const arr = visible();
-  $("#count").textContent = `${arr.length} anúncio${arr.length===1?"":"s"}` + (S.color === "vermelho" ? " descartados. Toque no vermelho de novo para trazer de volta." : "");
+  $("#count").textContent = `${arr.length} anúncio${arr.length===1?"":"s"}` + (S.color === "vermelho" ? " descartados. Toque no vermelho de novo para trazer de volta." : S.color === "comcor" ? " com cor: amarelos, depois magenta, depois descartados." : "");
   $("#grid").innerHTML = arr.length ? arr.map(cardHtml).join("") : `<p class="empty">${S.listings.size ? "Nenhum anúncio com esses filtros." : "Ainda não há anúncios."}</p>`;
   watchImgs($("#grid"));
 }
@@ -145,14 +153,24 @@ function renderGrid(){
 function renderRank(){
   if (!S.loaded) return;
   const ids = S.ranking.filter(id => S.listings.has(id));
-  $("#rlist").innerHTML = ids.length ? ids.map((id,i) => { const l = S.listings.get(id), k = photoKeys(l)[0], c = S.marks.get(id)?.color, url = safeUrl(l.url);
-    return `<li class="rrow" data-id="${esc(id)}"><span class="rn">${i+1}</span>${k?`<img class="rth" ${imgAttr(k)} alt="">`:`<span class="rth"></span>`}
+  $("#rview").querySelectorAll("[data-v]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === S.rview)));
+  const box = $("#rlist");
+  box.className = S.rview === "fotos" ? "grid rgrid" : "rlist";
+  if (!ids.length) { box.innerHTML = `<li class="empty">O ranking está vazio.</li>`; return; }
+  if (S.rview === "fotos") box.innerHTML = ids.map((id,i) => `<li>${cardHtml(S.listings.get(id), {i, n: ids.length})}</li>`).join("");
+  else box.innerHTML = ids.map((id,i) => { const l = S.listings.get(id), k = photoKeys(l)[0], c = S.marks.get(id)?.color, url = safeUrl(l.url);
+    return `<li class="rrow" data-id="${esc(id)}"><span class="rn">${i+1}</span>${k?`<img class="rth" ${imgAttr(k)} data-k="${esc(k)}" alt="Foto de ${esc(l.title)}">`:`<span class="rth"></span>`}
       <div class="rt"><b>${esc(brl(l.total))}${c?` <span class="dot d-${esc(c)}"></span>`:""}</b>${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a>`:esc(l.title)}<br><span>${esc([l.quartos!=null?l.quartos+" qto":"", l.area?l.area+" m²":"", l.distNs!=null?km(l.distNs)+" da N. Suíça":"", l.distWork!=null?km(l.distWork)+" do trabalho":""].filter(Boolean).join(" · "))}</span></div>
-      <div class="rctl"><button data-r="up" aria-label="Subir"${i===0?" disabled":""}>↑</button><button data-r="down" aria-label="Descer"${i===ids.length-1?" disabled":""}>↓</button><button data-r="rm" aria-label="Tirar do ranking">✕</button></div></li>`; }).join("")
-    : `<li class="empty">O ranking está vazio.</li>`;
-  watchImgs($("#rlist"));
+      <div class="rctl"><button data-r="up" aria-label="Subir"${i===0?" disabled":""}>↑</button><button data-r="down" aria-label="Descer"${i===ids.length-1?" disabled":""}>↓</button><button data-r="rm" aria-label="Tirar do ranking">✕</button></div></li>`; }).join("");
+  watchImgs(box);
 }
+$("#rview").addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (!b) return; S.rview = b.dataset.v; saveUi(); renderRank(); });
 function render(){ drawChips(); renderGrid(); renderRank(); }
+function renderKeepNote(){
+  const ae = document.activeElement;
+  if (ae?.dataset?.a !== "note") return render();
+  drawChips(); if ($("#grid").contains(ae)) renderRank(); else renderGrid();
+}
 
 /* ---------- gravação ---------- */
 const LOCAL = "aluguel-local";
@@ -179,8 +197,8 @@ function lbClose(){ LB.el.hidden = true; document.body.style.overflow = ""; $("i
 LB.el.addEventListener("click", e => { if (e.target.closest(".lp")) { LB.i--; lbShow(); } else if (e.target.closest(".ln")) { LB.i++; lbShow(); } else if (e.target.closest(".lx") || e.target === LB.el) lbClose(); });
 addEventListener("keydown", e => { if (LB.el.hidden) return; if (e.key === "Escape") lbClose(); if (e.key === "ArrowLeft") { LB.i--; lbShow(); } if (e.key === "ArrowRight") { LB.i++; lbShow(); } });
 { let x0 = null; LB.el.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, {passive: true}); LB.el.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) { LB.i += dx < 0 ? 1 : -1; lbShow(); } }); }
-$("#grid").addEventListener("scroll", e => { const sc = e.target; if (!sc.classList?.contains("sc")) return; const c = sc.parentElement.querySelector(".cnt"); if (c) c.textContent = (Math.round(sc.scrollLeft / sc.clientWidth) + 1) + "/" + sc.children.length; sc.querySelectorAll("img[data-fs]").forEach(hydrate); }, true);
-$("#grid").addEventListener("click", e => {
+function onScroll(e){ const sc = e.target; if (!sc.classList?.contains("sc")) return; const c = sc.parentElement.querySelector(".cnt"); if (c) c.textContent = (Math.round(sc.scrollLeft / sc.clientWidth) + 1) + "/" + sc.children.length; sc.querySelectorAll("img[data-fs]").forEach(hydrate); }
+function onCardClick(e){
   const im = e.target.closest(".sc img");
   if (im) { const sc = im.parentElement; lbOpen([...sc.querySelectorAll("img")].map(x => x.dataset.k), [...sc.children].indexOf(im)); return; }
   const b = e.target.closest("[data-a]"); if (!b) return;
@@ -190,17 +208,20 @@ $("#grid").addEventListener("click", e => {
   if (a === "color") { const c = b.dataset.c; setMark(id, {color: S.marks.get(id)?.color === c ? null : c}); }
   if (a === "rank") { setRanking(S.ranking.includes(id) ? S.ranking.filter(x => x !== id) : [...S.ranking, id]); }
   if (a === "photo") pickPhotos(id);
-});
+}
 const noteTimers = {};
-$("#grid").addEventListener("input", e => {
+function onNote(e){
   if (e.target.dataset.a !== "note") return;
   const id = e.target.closest(".card").dataset.id, v = e.target.value;
   clearTimeout(noteTimers[id]);
   noteTimers[id] = setTimeout(() => { const cur = S.marks.get(id) || {}; if ((cur.note||"") === v) return; const next = {color: cur.color || null, note: v, updatedAt: new Date().toISOString()}; S.marks.set(id, next); saveLocal(); if (shared()) S.F.setDoc(S.F.doc(S.fs, "marks", id), next).catch(onErr); }, 900);
-});
+}
+for (const box of [$("#grid"), $("#rlist")]) { box.addEventListener("scroll", onScroll, true); box.addEventListener("click", onCardClick); box.addEventListener("input", onNote); }
 $("#rlist").addEventListener("click", e => {
+  const im = e.target.closest("img.rth");
+  if (im) { const l = S.listings.get(im.closest("[data-id]").dataset.id); if (l) lbOpen(photoKeys(l), 0); return; }
   const b = e.target.closest("[data-r]"); if (!b) return;
-  const id = b.closest(".rrow").dataset.id, ids = S.ranking.filter(x => S.listings.has(x)), i = ids.indexOf(id);
+  const id = b.closest("[data-id]").dataset.id, ids = S.ranking.filter(x => S.listings.has(x)), i = ids.indexOf(id);
   if (b.dataset.r === "rm") ids.splice(i,1);
   else { const j = b.dataset.r === "up" ? i-1 : i+1; if (j < 0 || j >= ids.length) return; [ids[i], ids[j]] = [ids[j], ids[i]]; }
   setRanking(ids);
@@ -376,13 +397,12 @@ async function connect(){
   S.mode = "compartilhado"; merge(); S.loaded = true; showLastRun(); render();
   const F = S.F, fs = S.fs;
   const fail = e => { if (e?.code === "permission-denied") msg("O banco de dados recusou a leitura. Confira as regras do Firestore (passo 4 do guia)."); else console.error(e); };
-  F.onSnapshot(F.collection(fs, "listings"), snap => { S.remote = new Map(snap.docs.map(d => [d.id, d.data()])); merge(); render(); }, fail);
+  F.onSnapshot(F.collection(fs, "listings"), snap => { S.remote = new Map(snap.docs.map(d => [d.id, d.data()])); merge(); renderKeepNote(); }, fail);
   F.onSnapshot(F.collection(fs, "marks"), snap => {
-    const focused = document.activeElement?.dataset?.a === "note" ? document.activeElement.closest(".card")?.dataset.id : null;
     S.marks = new Map(snap.docs.map(d => [d.id, d.data()]));
-    if (focused) { drawChips(); renderRank(); } else render();
+    renderKeepNote();
   }, fail);
-  F.onSnapshot(F.doc(fs, "ranking", "main"), s => { S.ranking = s.exists() && Array.isArray(s.data().ids) ? [...s.data().ids] : []; if (document.activeElement?.dataset?.a !== "note") render(); else { drawChips(); renderRank(); } }, fail);
+  F.onSnapshot(F.doc(fs, "ranking", "main"), s => { S.ranking = s.exists() && Array.isArray(s.data().ids) ? [...s.data().ids] : []; renderKeepNote(); }, fail);
   F.onSnapshot(F.doc(fs, "meta", "runs"), s => { S.remoteRun = s.exists() ? s.data().lastRun || null : null; showLastRun(); }, fail);
   // Na primeira vez com o banco ligado, leva as cores e o ranking feitos neste aparelho.
   try {
