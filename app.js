@@ -458,7 +458,7 @@ async function openMap(){
   try { await loadLeaflet(); } catch { $("#map").innerHTML = `<p class="empty">Não consegui carregar o mapa. Confira a internet.</p>`; return; }
   if (!LMap) {
     LMap = L.map("map", {zoomControl: true, attributionControl: true}).setView([-19.935, -43.975], 13);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {maxZoom: 19, subdomains: "abcd", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(LMap);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(LMap);
     for (const [p, name] of [[NS, "Nova Suíça"], [WORK, "Trabalho"]]) {
       L.circle(p, {radius: 5000, color: "#171717", weight: 1, opacity: .35, dashArray: "4 6", fill: false, interactive: false}).addTo(LMap);
       L.marker(p, {icon: L.divIcon({className: "", html: `<span class="pin ref">${name}</span>`, iconSize: null}), keyboard: false, zIndexOffset: -100}).addTo(LMap);
@@ -484,7 +484,7 @@ function drawMap(fit){
   }
   $("#mapcount").textContent = arr.length ? plural(arr.length, "imóvel", "imóveis") + " no mapa" : "Nenhum imóvel com esses filtros";
   if (fit && pts.length) S.mapFitted = true;
-  if (fit && pts.length) LMap.fitBounds(L.latLngBounds([...pts, NS, WORK]).pad(0.08), {maxZoom: 14});
+  if (fit && pts.length) { const near = arr.filter(l => (l.distNs ?? 0) <= 12).map(l => [l.lat, l.lng]); LMap.fitBounds(L.latLngBounds([...(near.length ? near : pts), NS, WORK]).pad(0.06), {maxZoom: 15}); }
 }
 $("#map").addEventListener("click", e => { const b = e.target.closest("[data-goto]"); if (b) gotoListing(b.dataset.goto); });
 function gotoListing(id){
