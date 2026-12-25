@@ -45,7 +45,7 @@ svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .pop button:hover{background:var(--soft)}
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 0 10px}
 .chips::-webkit-scrollbar{display:none}
-.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:500;white-space:nowrap}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:500;white-space:nowrap}
 .chip small{color:var(--faint);font-weight:500}
 .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .chip[aria-pressed=true] small{color:inherit;opacity:.65}
@@ -415,6 +415,6 @@ dialog h2{margin:0 0 6px;font-size:18px}
 </dialog>
 
 <script src="config.js"></script>
-<script type="module" src="app-novo.js?v=1"></script>
+<script type="module" src="app-novo.js?v=2"></script>
 </body>
 </html>

@@ -84,6 +84,7 @@ const fmtWhen = at => { const d = new Date(at); if (isNaN(d)) return ""; return 
 function isNew(l){ if (!l.addedAt || !S.prevVisit) return false; const t = Date.parse(l.addedAt); return t > S.prevVisit && Date.now() - t < 7*864e5; }
 function factsLine(l){ return [l.tipo, l.quartos != null ? plural(l.quartos, "quarto", "quartos") : "", l.area ? `${l.area} m²` : "", l.vagas ? plural(l.vagas, "vaga", "vagas") : ""].filter(Boolean).join(" · "); }
 function distShort(l){ const a = l.distAprox ? "≈" : ""; return [l.distNs != null ? `${a}${km(l.distNs)} da N. Suíça` : "", l.distWork != null ? `${a}${km(l.distWork)} do trabalho` : ""].filter(Boolean).join(" · "); }
+function distTiny(l){ const a = l.distAprox ? "≈" : ""; return [l.distNs != null ? `${a}${km(l.distNs)} N. Suíça` : "", l.distWork != null ? `${a}${km(l.distWork)} trabalho` : ""].filter(Boolean).join(" · "); }
 function peopleKnown(){ const s = new Set(PEOPLE); for (const m of S.marks.values()) for (const k of Object.keys(m.votes || {})) s.add(k); if (S.me) s.add(S.me); return [...s]; }
 function visitLabel(v){ return !v ? "" : v.status === "agendada" ? (v.at ? fmtWhen(v.at) : "Visita agendada") : v.status === "visitei" ? "Visitado" : "Quero visitar"; }
 function situacao(l){ return l.situacao && /breve|indispon|alugad|sem visita/i.test(l.situacao) ? l.situacao : ""; }
@@ -266,7 +267,7 @@ function thumb(l, cls = "th"){ const k = photoKeys(l)[0]; return k ? `<img class
 function gallery(l, cls){
   const ph = photoKeys(l);
   if (!ph.length) return `<div class="${cls}"><div class="nophoto">${ICON.img}</div></div>`;
-  return `<div class="${cls}"><div class="sc">${ph.map((k,i) => `<img ${imgAttr(k)} data-k="${esc(k)}" alt="Foto ${i+1}" loading="lazy" decoding="async">`).join("")}</div>${ph.length > 1 ? `<button class="nav prev" data-a="prev" aria-label="Foto anterior">${ICON.l}</button><button class="nav next" data-a="next" aria-label="Próxima foto">${ICON.r}</button><span class="cnt">1/${ph.length}</span>` : ""}`;
+  return `<div class="${cls}"><div class="sc">${ph.map((k,i) => `<img ${imgAttr(k)} data-k="${esc(k)}" alt="Foto ${i+1}" loading="lazy" decoding="async">`).join("")}</div>${ph.length > 1 ? `<button class="nav prev" data-a="prev" aria-label="Foto anterior">${ICON.l}</button><button class="nav next" data-a="next" aria-label="Próxima foto">${ICON.r}</button><span class="cnt">1/${ph.length}</span>` : ""}</div>`;
 }
 
 /* ---------- pedaços de interface ---------- */
@@ -373,7 +374,7 @@ function drawFinal(){
   if (!ids.length) { box.innerHTML = `<li class="empty">Nenhum finalista ainda. Abra um imóvel e marque Finalista.</li>`; return; }
   box.innerHTML = ids.map((id,i) => { const l = S.listings.get(id);
     return `<li class="fi" data-id="${esc(id)}" tabindex="0"><button class="grip" data-drag aria-label="Arrastar para mudar a posição">${ICON.grip}</button><span class="rk">${i+1}</span>${thumb(l)}
-      <div class="x">${priceHtml(l)}<span class="t">${esc(l.title)}</span><span class="f">${esc([factsLine(l), distShort(l)].filter(Boolean).join(" · "))}</span><div class="meta">${metaHtml(id)}</div></div></li>`; }).join("");
+      <div class="x">${priceHtml(l)}<span class="t">${esc(l.title)}</span><span class="f">${esc(factsLine(l))}</span><span class="f">${esc(distTiny(l))}</span><div class="meta">${metaHtml(id)}</div></div></li>`; }).join("");
   watchImgs(box);
 }
 
