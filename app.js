@@ -344,7 +344,7 @@ function drawHome(){
   const {triage, visits, fin} = homeLists(), c = counts();
   S.homeTriage = triage.map(l => l.id);
   const secTriage = `<section class="sec"><div class="sec-h"><h2>Para avaliar</h2><span class="c">${triage.length || ""}</span>${triage.length ? `<a href="#imoveis" data-go="new">Ver em lista</a>` : ""}</div>
-    ${triage.length ? `<ul class="grid" id="triage">${triage.map(l => cardHtml(l, {decide: true})).join("")}</ul>` : `<div class="done">Tudo avaliado. Anúncios novos aparecem aqui.</div>`}</section>`;
+    ${triage.length ? `<ul class="grid" id="triage">${triage.slice(0, S.triageAll || pcQ.matches ? 999 : 6).map(l => cardHtml(l, {decide: true})).join("")}</ul>${!S.triageAll && !pcQ.matches && triage.length > 6 ? `<button class="btn" style="width:100%;margin-top:12px" data-more>Mostrar mais ${triage.length - 6}</button>` : ""}` : `<div class="done">Tudo avaliado. Anúncios novos aparecem aqui.</div>`}</section>`;
   const secVis = visits.length ? `<section class="sec"><div class="sec-h"><h2>Visitas</h2><span class="c">${visits.length}</span><a href="#imoveis" data-go="visitas">Todas</a></div>
     <ul class="rows" data-list="visitas">${visits.map(l => rowHtml(l, `<span class="when">${esc(visitLabel(visitOf(l.id)))}</span>`)).join("")}</ul></section>` : "";
   const secFin = `<section class="sec"><div class="sec-h"><h2>Finalistas</h2><span class="c">${fin.length || ""}</span>${fin.length ? `<a href="#finalistas">Ordenar</a>` : ""}</div>
@@ -422,6 +422,7 @@ function listFor(el){
   return [];
 }
 function onListClick(e){
+  if (e.target.closest("[data-more]")) { S.triageAll = true; drawHome(); return; }
   const go = e.target.closest("[data-go]");
   if (go) { e.preventDefault(); S.filter = go.dataset.go; location.hash = "#imoveis"; if (view() === "imoveis") { drawChips(); drawGrid(); } return; }
   const b = e.target.closest("[data-a]");
@@ -433,7 +434,7 @@ function onListClick(e){
     if (a === "status") { triage(card, id, b.dataset.s); return; }
   }
   if (e.target.closest("[data-drag], a")) return;
-  openSheet(id, listFor(card));
+  openSheet(id, listFor(card), {ctx: card.closest("#triage") ? "triage" : ""});
 }
 function triage(card, id, s){
   const li = card.closest("li");
@@ -448,11 +449,11 @@ for (const box of [$("#v-inicio"), $("#grid"), $("#flist")]) {
 
 /* ---------- ficha do imóvel ---------- */
 const SH = $("#sheet");
-function openSheet(id, list){
+function openSheet(id, list, opts = {}){
   if (!S.listings.has(id)) return;
   list = list && list.includes(id) ? list : [id];
   const wasOpen = SH.open;
-  S.sheet = {id, list};
+  S.sheet = {id, list, ctx: opts.ctx || ""};
   drawSheet();
   if (!wasOpen) { SH.showModal(); history.pushState({sheet: 1}, ""); document.body.style.overflow = "hidden"; }
   $("#sh-body").scrollTop = 0;
@@ -465,11 +466,27 @@ function closeSheet(fromPop){
 SH.addEventListener("close", () => { if (S.sheet) flushNote(S.sheet.id); S.sheet = null; document.body.style.overflow = ""; if (history.state?.sheet) history.back(); });
 SH.addEventListener("click", e => { if (e.target === SH) closeSheet(); });
 $("#sh-close").addEventListener("click", () => closeSheet());
+function advance(id){
+  setTimeout(() => { if (!S.sheet || S.sheet.id !== id) return; const {list} = S.sheet; const next = list.slice(list.indexOf(id) + 1).find(x => !statusOf(x)); if (next) { S.sheet.id = next; drawSheet(); $("#sh-body").scrollTop = 0; } else closeSheet(); }, 450);
+}
 function stepSheet(d){ if (!S.sheet) return; const {id, list} = S.sheet, i = list.indexOf(id), j = i + d; if (j < 0 || j >= list.length) return; flushNote(id); S.sheet.id = list[j]; drawSheet(); $("#sh-body").scrollTop = 0; }
 $("#sh-prev").addEventListener("click", () => stepSheet(-1));
 $("#sh-next").addEventListener("click", () => stepSheet(1));
-SH.addEventListener("keydown", e => { if (e.target.matches("textarea, input")) return; if (e.key === "ArrowLeft") stepSheet(-1); if (e.key === "ArrowRight") stepSheet(1); });
+SH.addEventListener("keydown", e => { if (e.target.matches("textarea, input") || !S.sheet) return; if (e.key === "ArrowLeft") stepSheet(-1); if (e.key === "ArrowRight") stepSheet(1);
+  const k = {"1": "vermelho", "2": "magenta", "3": "amarelo", "4": "final"}[e.key]; if (k) { const b = $(`#sb-status [data-s="${k}"]`); if (b) b.click(); } });
 
+function vsFirst(l){
+  const top = rankIds()[0]; if (!top || top === l.id) return "";
+  const t = S.listings.get(top); if (!t) return "";
+  const out = [];
+  const d = (a, b) => typeof a === "number" && typeof b === "number" ? a - b : null;
+  const c = d(each(l), each(t)); if (c) out.push([c < 0, `${brl(Math.abs(c))} ${c < 0 ? "a menos" : "a mais"} cada`]);
+  const w = d(l.distWork, t.distWork); if (w && Math.abs(w) >= .3) out.push([w < 0, `${km(Math.abs(w))} ${w < 0 ? "mais perto" : "mais longe"} do trabalho`]);
+  const n = d(l.distNs, t.distNs); if (n && Math.abs(n) >= .3) out.push([n < 0, `${km(Math.abs(n))} ${n < 0 ? "mais perto" : "mais longe"} da N. Suíça`]);
+  const a = d(l.area, t.area); if (a) out.push([a > 0, `${Math.abs(a)} m² ${a > 0 ? "maior" : "menor"}`]);
+  if (!out.length) return "";
+  return `<div class="blk"><h3>Comparado ao 1º finalista</h3><div class="vs">${out.map(([good, t]) => `<span class="${good ? "g" : "b"}">${esc(t)}</span>`).join("")}</div></div>`;
+}
 function statusBlock(id){
   const s = statusOf(id), r = rankOf(id), n = rankIds().length;
   return `<div class="seg status" role="group" aria-label="Status">${[["vermelho","Descartar"],["magenta","Talvez"],["amarelo","Viável"],["final","Finalista"]].map(([k,t]) => `<button type="button" data-a="status" data-s="${k}" aria-pressed="${s === k}">${k === "final" ? "" : `<span class="dot d-${k}"></span>`}${t}</button>`).join("")}</div>
@@ -500,6 +517,7 @@ function drawSheet(){
   <div class="sh-in" data-id="${esc(id)}">
     <div class="hd"><div class="pr"><b>${esc(brl(l.total) || "Preço a confirmar")}</b>${l.total ? "<span>por mês</span>" : ""}</div><div class="t">${esc(l.title)}</div><div class="f">${esc(factsLine(l))}</div></div>
     ${kv.length ? `<div class="kv">${kv.map(([k,v]) => `<div><span>${k}</span><b>${esc(v)}</b></div>`).join("")}</div>` : ""}
+    ${vsFirst(l)}
     <div class="blk"><h3>Status</h3><div id="sb-status">${statusBlock(id)}</div></div>
     <div class="blk"><h3>Votos</h3><div class="ppl" id="sb-votes">${votesBlock(id)}</div></div>
     <div class="blk"><h3>Visita</h3><div id="sb-visit">${visitBlock(id)}</div></div>
@@ -531,7 +549,7 @@ $("#sh-body").addEventListener("click", async e => {
   const b = e.target.closest("[data-a]"); if (!b || !S.sheet) return;
   const id = S.sheet.id, a = b.dataset.a;
   if (a === "prev" || a === "next") { const sc = $("#sh-body .sc"); sc.scrollBy({left: (a === "next" ? 1 : -1) * sc.clientWidth, behavior: "smooth"}); }
-  if (a === "status") { flushNote(id); setStatus(id, b.dataset.s, "ficha"); }
+  if (a === "status") { flushNote(id); setStatus(id, b.dataset.s, S.sheet.ctx === "triage" ? "triagem" : "ficha"); if (S.sheet.ctx === "triage" && statusOf(id)) advance(id); }
   if (a === "rk") moveRank(id, +b.dataset.d);
   if (a === "cmp") toggleCmp(id);
   if (a === "photo") pickPhotos(id);
@@ -893,18 +911,20 @@ async function connect(){
     msg("Sem conexão com o banco: as cores e o ranking ficam só neste aparelho por enquanto.");
     return;
   }
-  S.mode = "compartilhado"; merge(); S.loaded = true; route(); render();
+  S.mode = "compartilhado"; merge();
+  const firstPaint = () => { if (S.loaded) return; S.loaded = true; route(); render(); };
+  S.firstPaint = firstPaint; setTimeout(firstPaint, 4000);
   const F = S.F, fs = S.fs;
   const fail = e => { if (e?.code === "permission-denied") msg("O banco de dados recusou a leitura. Confira as regras do Firestore (passo 4 do guia)."); else console.error(e); };
-  F.onSnapshot(F.collection(fs, "listings"), snap => { S.remote = new Map(snap.docs.map(d => [d.id, d.data()])); merge(); render(); }, fail);
+  F.onSnapshot(F.collection(fs, "listings"), snap => { S.remote = new Map(snap.docs.map(d => [d.id, d.data()])); merge(); if (S.loaded) render(); }, fail);
   F.onSnapshot(F.collection(fs, "marks"), snap => {
     const prev = S.marks; S.marks = new Map(snap.docs.map(d => [d.id, d.data()]));
-    if (!S.marksReady) { S.marksReady = true; render(); return; }
+    if (!S.marksReady) { S.marksReady = true; if (S.rankReady) S.firstPaint(); else if (S.loaded) render(); return; }
     let any = false;
     for (const id of new Set([...prev.keys(), ...S.marks.keys()])) { const a = prev.get(id), b = S.marks.get(id); const ka = JSON.stringify([a?.color||"", a?.note||"", a?.votes||{}, a?.visit||{}]), kb = JSON.stringify([b?.color||"", b?.note||"", b?.votes||{}, b?.visit||{}]); if (ka !== kb) { patchCard(id); any = true; } }
     if (any) changed(null);
   }, fail);
-  F.onSnapshot(F.doc(fs, "ranking", "main"), s => { const ids = s.exists() && Array.isArray(s.data().ids) ? [...s.data().ids] : []; if (ids.join() === S.ranking.join()) return; const prev = S.ranking; S.ranking = ids; for (const id of new Set([...prev, ...ids])) patchCard(id); changed(null); }, fail);
+  F.onSnapshot(F.doc(fs, "ranking", "main"), s => { const ids = s.exists() && Array.isArray(s.data().ids) ? [...s.data().ids] : []; if (!S.rankReady) { S.rankReady = true; S.ranking = ids; if (S.marksReady) S.firstPaint(); else if (S.loaded) render(); return; } if (ids.join() === S.ranking.join()) return; const prev = S.ranking; S.ranking = ids; for (const id of new Set([...prev, ...ids])) patchCard(id); changed(null); }, fail);
   F.onSnapshot(F.doc(fs, "meta", "runs"), s => { S.remoteRun = s.exists() ? s.data().lastRun || null : null; }, fail);
   // Na primeira vez com o banco ligado, leva as cores e o ranking feitos neste aparelho.
   try {
