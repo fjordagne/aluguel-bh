@@ -465,12 +465,13 @@ async function openMap(){
     }
     LLayer = L.layerGroup().addTo(LMap);
   }
-  setTimeout(() => LMap.invalidateSize(), 50);
+  LMap.invalidateSize({animate: false});
   drawMap(true);
+  setTimeout(() => { LMap.invalidateSize(); }, 60);
 }
 function shortPrice(n){ return typeof n === "number" ? (n / 1000).toLocaleString("pt-BR", {maximumFractionDigits: 1}) + " mil" : "?"; }
 function drawMap(fit){
-  if (!LMap || !S.loaded) return;
+  if (!LMap || !S.loaded || tab() !== "mapa") return;
   LLayer.clearLayers();
   const arr = visible().filter(l => typeof l.lat === "number" && typeof l.lng === "number");
   const pts = [];
