@@ -467,6 +467,7 @@ async function connect(){
   F.onSnapshot(F.collection(fs, "listings"), snap => { S.remote = new Map(snap.docs.map(d => [d.id, d.data()])); merge(); render(); }, fail);
   F.onSnapshot(F.collection(fs, "marks"), snap => {
     const prev = S.marks; S.marks = new Map(snap.docs.map(d => [d.id, d.data()]));
+    if (!S.marksReady) { S.marksReady = true; render(); return; }
     for (const id of new Set([...prev.keys(), ...S.marks.keys()])) { const a = prev.get(id), b = S.marks.get(id); if ((a?.color||"") !== (b?.color||"") || (a?.note||"") !== (b?.note||"")) patchCards(id); }
     drawChips();
   }, fail);
