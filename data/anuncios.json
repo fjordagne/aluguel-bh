@@ -34,7 +34,10 @@
    "title": "Rua José Cambraia do Nascimento, Havaí",
    "total": 1872,
    "url": "https://www.quintoandar.com.br/classificado/100399492/alugar",
-   "vagas": 1
+   "vagas": 1,
+   "lat": -19.95738,
+   "lng": -43.97747,
+   "geo": "bairro"
   },
   {
    "addedAt": "2026-12-24T23:59:00Z",
@@ -65,7 +68,10 @@
    "tipo": "Casa",
    "title": "Rua Tietê, Caiçaras",
    "total": 1200,
-   "url": "https://www.quintoandar.com.br/classificado/116058787/alugar"
+   "url": "https://www.quintoandar.com.br/classificado/116058787/alugar",
+   "lat": -19.90371,
+   "lng": -43.96631,
+   "geo": "bairro"
   },
   {
    "addedAt": "2026-12-24T23:59:00Z",
@@ -96,7 +102,10 @@
    "tipo": "Casa",
    "title": "Rua Lagoa da Prata, Salgado Filho",
    "total": 1800,
-   "url": "https://www.quintoandar.com.br/classificado/118226307/alugar"
+   "url": "https://www.quintoandar.com.br/classificado/118226307/alugar",
+   "lat": -19.94134,
+   "lng": -43.98634,
+   "geo": "bairro"
   },
   {
    "addedAt": "2026-12-24T12:00:00Z",
@@ -137,7 +146,10 @@
    "title": "Alameda Tocari, Dom Cabral",
    "total": 1837,
    "url": "https://www.quintoandar.com.br/imovel/895286182/alugar/casa-1-quarto-dom-cabral-belo-horizonte",
-   "vagas": 0
+   "vagas": 0,
+   "lat": -19.9173,
+   "lng": -43.994,
+   "geo": "rua"
   },
   {
    "addedAt": "2026-12-24T12:00:00Z",
@@ -168,7 +180,10 @@
    "title": "Av. Amazonas, Nova Suíça",
    "total": 1185,
    "url": null,
-   "vagas": null
+   "vagas": null,
+   "lat": -19.93047,
+   "lng": -43.97797,
+   "geo": "rua"
   },
   {
    "addedAt": "2026-12-24T12:00:00Z",
@@ -206,7 +221,10 @@
    "title": "Av. Manoel Gomes, Nova Cachoeirinha",
    "total": 1687,
    "url": "https://www.quintoandar.com.br/imovel/894950801/alugar/kitnet-1-quarto-nova-cachoeirinha-belo-horizonte",
-   "vagas": 0
+   "vagas": 0,
+   "lat": -19.88055,
+   "lng": -43.95314,
+   "geo": "rua"
   },
   {
    "addedAt": "2026-12-24T12:00:00Z",
@@ -246,7 +264,10 @@
    "title": "Rua Abaeté, Bonfim",
    "total": 1462,
    "url": "https://www.quintoandar.com.br/imovel/894082275/alugar/casa-1-quarto-bonfim-belo-horizonte",
-   "vagas": 0
+   "vagas": 0,
+   "lat": -19.9119,
+   "lng": -43.94914,
+   "geo": "rua"
   },
   {
    "addedAt": "2026-12-24T12:00:00Z",
@@ -286,7 +307,10 @@
    "title": "Rua Antônio de A. Mendes, Buritis",
    "total": 1994,
    "url": "https://www.quintoandar.com.br/imovel/895653555/alugar/kitnet-1-quarto-buritis-belo-horizonte",
-   "vagas": 1
+   "vagas": 1,
+   "lat": -19.977,
+   "lng": -43.9846,
+   "geo": "rua"
   },
   {
    "addedAt": "2026-12-24T12:00:00Z",
@@ -327,7 +351,10 @@
    "title": "Rua Doutor Orestes Diniz, Nova Suíça",
    "total": 1934,
    "url": "https://www.quintoandar.com.br/imovel/894710977/alugar/apartamento-2-quartos-nova-suica-belo-horizonte",
-   "vagas": 1
+   "vagas": 1,
+   "lat": -19.93239,
+   "lng": -43.97427,
+   "geo": "rua"
   },
   {
    "addedAt": "2026-12-24T12:00:00Z",
@@ -366,7 +393,10 @@
    "title": "Rua Emerenciana B. Camargos, Califórnia",
    "total": 1839,
    "url": "https://www.quintoandar.com.br/imovel/895716428/alugar/kitnet-1-quarto-california-belo-horizonte",
-   "vagas": 0
+   "vagas": 0,
+   "lat": -19.92584,
+   "lng": -44.00665,
+   "geo": "rua"
   },
   {
    "addedAt": "2026-12-24T12:00:00Z",
@@ -405,7 +435,10 @@
    "title": "Rua Genebra, Nova Suíça",
    "total": 1372,
    "url": "https://www.imovelweb.com.br/propriedades/casa-com-1-quarto-para-alugar-em-belo-horizonte-no-2971595520.html",
-   "vagas": null
+   "vagas": null,
+   "lat": -19.93201,
+   "lng": -43.97994,
+   "geo": "rua"
   },
   {
    "addedAt": "2026-12-24T12:00:00Z",
@@ -444,7 +477,10 @@
    "title": "Rua Industrial José Costa, Nova Granada",
    "total": 995,
    "url": "https://www.imovelweb.com.br/propriedades/casa-para-aluguel-em-nova-granada-belo-horizonte-3053480339.html",
-   "vagas": 0
+   "vagas": 0,
+   "lat": -19.9455,
+   "lng": -43.97342,
+   "geo": "rua"
   },
   {
    "addedAt": "2026-12-24T12:00:00Z",
@@ -482,7 +518,10 @@
    "title": "Rua Lisboa, Cachoeirinha (22 m²)",
    "total": 1436,
    "url": "https://www.quintoandar.com.br/imovel/893248463/alugar/kitnet-1-quarto-cachoeirinha-belo-horizonte",
-   "vagas": 0
+   "vagas": 0,
+   "lat": -19.8893,
+   "lng": -43.94187,
+   "geo": "rua"
   },
   {
    "addedAt": "2026-12-24T12:00:00Z",
@@ -513,7 +552,10 @@
    "title": "Rua Lisboa, Cachoeirinha (27 m²)",
    "total": 1575,
    "url": null,
-   "vagas": 0
+   "vagas": 0,
+   "lat": -19.88767,
+   "lng": -43.94578,
+   "geo": "rua"
   },
   {
    "addedAt": "2026-12-24T12:00:00Z",
@@ -553,7 +595,10 @@
    "title": "Rua Nogueira da Gama, João Pinheiro",
    "total": 1021,
    "url": "https://www.quintoandar.com.br/imovel/895871613/alugar/kitnet-1-quarto-joao-pinheiro-belo-horizonte",
-   "vagas": 0
+   "vagas": 0,
+   "lat": -19.92153,
+   "lng": -43.99847,
+   "geo": "rua"
   },
   {
    "addedAt": "2026-12-24T12:00:00Z",
@@ -584,7 +629,10 @@
    "title": "Rua Poruína, Salgado Filho",
    "total": 2987,
    "url": null,
-   "vagas": 1
+   "vagas": 1,
+   "lat": -19.94112,
+   "lng": -43.97835,
+   "geo": "rua"
   },
   {
    "addedAt": "2026-12-24T12:00:00Z",
@@ -615,7 +663,10 @@
    "title": "Rua Sete, Chácara Cotia",
    "total": 1333,
    "url": null,
-   "vagas": 1
+   "vagas": 1,
+   "lat": -19.86761,
+   "lng": -44.04148,
+   "geo": "rua"
   },
   {
    "addedAt": "2026-12-24T12:00:00Z",
@@ -654,7 +705,10 @@
    "title": "Rua Sete, Chácara Novo Horizonte",
    "total": 1511,
    "url": "https://www.quintoandar.com.br/imovel/895923403/alugar/apartamento-2-quartos-chacara-novo-horizonte-contagem",
-   "vagas": 1
+   "vagas": 1,
+   "lat": -19.91101,
+   "lng": -44.05683,
+   "geo": "rua"
   },
   {
    "addedAt": "2026-12-24T12:00:00Z",
@@ -674,7 +728,16 @@
    "key": null,
    "mobiliado": true,
    "pets": false,
-   "photos": [],
+   "photos": [
+    "fotos/pl-rua-sete-nova-pampulha-1.jpg",
+    "fotos/pl-rua-sete-nova-pampulha-2.jpg",
+    "fotos/pl-rua-sete-nova-pampulha-3.jpg",
+    "fotos/pl-rua-sete-nova-pampulha-4.jpg",
+    "fotos/pl-rua-sete-nova-pampulha-5.jpg",
+    "fotos/pl-rua-sete-nova-pampulha-6.jpg",
+    "fotos/pl-rua-sete-nova-pampulha-7.jpg",
+    "fotos/pl-rua-sete-nova-pampulha-8.jpg"
+   ],
    "quartos": 2,
    "seguro": 19,
    "site": "QuintoAndar",
@@ -684,8 +747,11 @@
    "tipo": "Apartamento",
    "title": "Rua Sete, Nova Pampulha",
    "total": 1910,
-   "url": null,
-   "vagas": 1
+   "url": "https://www.quintoandar.com.br/imovel/895771508",
+   "vagas": 1,
+   "lat": -19.7632,
+   "lng": -43.96962,
+   "geo": "bairro"
   },
   {
    "addedAt": "2026-12-24T23:59:00Z",
@@ -724,7 +790,10 @@
    "title": "Rua Carvalho, Marajó",
    "total": 1089,
    "url": "https://www.quintoandar.com.br/imovel/892998505/alugar/apartamento-1-quarto-marajo-belo-horizonte",
-   "vagas": 0
+   "vagas": 0,
+   "lat": -19.95677,
+   "lng": -43.99283,
+   "geo": "bairro"
   },
   {
    "addedAt": "2026-12-24T23:59:00Z",
@@ -762,7 +831,10 @@
    "title": "Rua Mendanha, Padre Eustáquio",
    "total": 1408,
    "url": "https://www.quintoandar.com.br/imovel/893404710/alugar/casa-1-quarto-padre-eustaquio-belo-horizonte",
-   "vagas": 0
+   "vagas": 0,
+   "lat": -19.9124,
+   "lng": -43.98299,
+   "geo": "bairro"
   },
   {
    "addedAt": "2026-12-24T23:59:00Z",
@@ -801,7 +873,10 @@
    "title": "Rua Jaguarão, Bonfim",
    "total": 1110,
    "url": "https://www.quintoandar.com.br/imovel/894547719/alugar/kitnet-1-quarto-bonfim-belo-horizonte",
-   "vagas": 0
+   "vagas": 0,
+   "lat": -19.90963,
+   "lng": -43.95237,
+   "geo": "bairro"
   },
   {
    "addedAt": "2026-12-24T23:59:00Z",
@@ -840,7 +915,10 @@
    "title": "Rua Sete Lagoas, Lagoinha",
    "total": 1064,
    "url": "https://www.quintoandar.com.br/imovel/894604297/alugar/apartamento-1-quarto-lagoinha-belo-horizonte",
-   "vagas": 0
+   "vagas": 0,
+   "lat": -19.90683,
+   "lng": -43.94669,
+   "geo": "bairro"
   },
   {
    "addedAt": "2026-12-24T23:59:00Z",
@@ -879,7 +957,10 @@
    "title": "Av. Abílio Machado, Inconfidência",
    "total": 1685,
    "url": "https://www.quintoandar.com.br/imovel/894645949/alugar/casa-1-quarto-incofindencia-belo-horizonte",
-   "vagas": 0
+   "vagas": 0,
+   "lat": -19.90295,
+   "lng": -44.00148,
+   "geo": "bairro"
   },
   {
    "addedAt": "2026-12-24T23:59:00Z",
@@ -919,7 +1000,10 @@
    "title": "Rua Icaraí, Alto Caiçaras",
    "total": 1929,
    "url": "https://www.quintoandar.com.br/imovel/894908540/alugar/casa-2-quartos-alto-caicaras-belo-horizonte",
-   "vagas": 0
+   "vagas": 0,
+   "lat": -19.89897,
+   "lng": -43.97877,
+   "geo": "bairro"
   },
   {
    "addedAt": "2026-12-24T23:59:00Z",
@@ -958,7 +1042,10 @@
    "title": "Rua Cornélio Cerqueira, Padre Eustáquio (25 m²)",
    "total": 1695,
    "url": "https://www.quintoandar.com.br/imovel/895092357/alugar/kitnet-1-quarto-padre-eustaquio-belo-horizonte",
-   "vagas": 0
+   "vagas": 0,
+   "lat": -19.9124,
+   "lng": -43.98299,
+   "geo": "bairro"
   },
   {
    "addedAt": "2026-12-24T23:59:00Z",
@@ -997,7 +1084,10 @@
    "title": "Rua Cornélio Cerqueira, Padre Eustáquio (40 m²)",
    "total": 1658,
    "url": "https://www.quintoandar.com.br/imovel/895242044/alugar/apartamento-1-quarto-padre-eustaquio-belo-horizonte",
-   "vagas": 0
+   "vagas": 0,
+   "lat": -19.9124,
+   "lng": -43.98299,
+   "geo": "bairro"
   },
   {
    "addedAt": "2026-12-24T23:59:00Z",
@@ -1036,7 +1126,10 @@
    "title": "Av. Barão Homem de Melo, Santa Sofia",
    "total": 1746,
    "url": "https://www.quintoandar.com.br/imovel/895254146/alugar/apartamento-2-quartos-santa-sofia-belo-horizonte",
-   "vagas": 0
+   "vagas": 0,
+   "lat": -19.9459,
+   "lng": -43.96667,
+   "geo": "bairro"
   },
   {
    "addedAt": "2026-12-24T23:59:00Z",
@@ -1075,7 +1168,10 @@
    "title": "Rua Alexandre Stockler, Senhor dos Passos",
    "total": 1055,
    "url": "https://www.quintoandar.com.br/imovel/895402784/alugar/casa-1-quarto-senhor-dos-passos-belo-horizonte",
-   "vagas": 0
+   "vagas": 0,
+   "lat": -19.90256,
+   "lng": -43.95046,
+   "geo": "bairro"
   },
   {
    "addedAt": "2026-12-24T23:59:00Z",
@@ -1113,7 +1209,10 @@
    "title": "Rua Marquês de Paranaguá, Santo Antônio (15 m²)",
    "total": 1559,
    "url": "https://www.quintoandar.com.br/imovel/895463712/alugar/kitnet-1-quarto-santo-antonio-belo-horizonte",
-   "vagas": 0
+   "vagas": 0,
+   "lat": -19.94728,
+   "lng": -43.94492,
+   "geo": "bairro"
   },
   {
    "addedAt": "2026-12-24T23:59:00Z",
@@ -1151,7 +1250,10 @@
    "title": "Rua José Romanó, Inconfidência",
    "total": 1722,
    "url": "https://www.quintoandar.com.br/imovel/895476851/alugar/casa-2-quartos-incofindencia-belo-horizonte",
-   "vagas": 0
+   "vagas": 0,
+   "lat": -19.90295,
+   "lng": -44.00148,
+   "geo": "bairro"
   },
   {
    "addedAt": "2026-12-24T23:59:00Z",
@@ -1190,7 +1292,10 @@
    "title": "Rua Itapecerica, Lagoinha",
    "total": 1763,
    "url": "https://www.quintoandar.com.br/imovel/895520467/alugar/kitnet-2-quartos-lagoinha-belo-horizonte",
-   "vagas": 0
+   "vagas": 0,
+   "lat": -19.90683,
+   "lng": -43.94669,
+   "geo": "bairro"
   },
   {
    "addedAt": "2026-12-24T23:59:00Z",
@@ -1229,7 +1334,10 @@
    "title": "Rua Ártica, Alto Caiçaras",
    "total": 1720,
    "url": "https://www.quintoandar.com.br/imovel/895574922/alugar/kitnet-1-quarto-alto-caicaras-belo-horizonte",
-   "vagas": 0
+   "vagas": 0,
+   "lat": -19.89897,
+   "lng": -43.97877,
+   "geo": "bairro"
   },
   {
    "addedAt": "2026-12-24T23:59:00Z",
@@ -1268,7 +1376,10 @@
    "title": "Rua Antônia Felícia dos Reis, Alto Caiçaras",
    "total": 1458,
    "url": "https://www.quintoandar.com.br/imovel/895580870/alugar/casa-1-quarto-alto-caicaras-belo-horizonte",
-   "vagas": 0
+   "vagas": 0,
+   "lat": -19.89897,
+   "lng": -43.97877,
+   "geo": "bairro"
   },
   {
    "addedAt": "2026-12-24T23:59:00Z",
@@ -1306,7 +1417,10 @@
    "title": "Rua Marquês de Paranaguá, Santo Antônio (20 m²)",
    "total": 1809,
    "url": "https://www.quintoandar.com.br/imovel/895713430/alugar/kitnet-1-quarto-santo-antonio-belo-horizonte",
-   "vagas": 0
+   "vagas": 0,
+   "lat": -19.94728,
+   "lng": -43.94492,
+   "geo": "bairro"
   },
   {
    "addedAt": "2026-12-24T23:59:00Z",
@@ -1344,7 +1458,10 @@
    "title": "Rua Nogueira da Gama, João Pinheiro (R$ 900)",
    "total": 1125,
    "url": "https://www.quintoandar.com.br/imovel/895871642/alugar/apartamento-1-quarto-joao-pinheiro-belo-horizonte",
-   "vagas": 0
+   "vagas": 0,
+   "lat": -19.92482,
+   "lng": -44.00127,
+   "geo": "bairro"
   },
   {
    "addedAt": "2026-12-24T23:59:00Z",
@@ -1383,7 +1500,10 @@
    "title": "Av. Itaú, Dom Cabral",
    "total": 1519,
    "url": "https://www.quintoandar.com.br/imovel/895941014/alugar/kitnet-1-quarto-dom-cabral-belo-horizonte",
-   "vagas": 1
+   "vagas": 1,
+   "lat": -19.92261,
+   "lng": -43.99693,
+   "geo": "bairro"
   },
   {
    "addedAt": "2026-12-24T23:59:00Z",
@@ -1417,7 +1537,10 @@
    "tipo": "Casa",
    "title": "Rua João Caetano, Nova Suíça",
    "total": 1235,
-   "url": "https://www.vivareal.com.br/imovel/casa-2-quartos-nova-suissa-bairros-belo-horizonte-60m2-aluguel-RS1200-id-2915500334/"
+   "url": "https://www.vivareal.com.br/imovel/casa-2-quartos-nova-suissa-bairros-belo-horizonte-60m2-aluguel-RS1200-id-2915500334/",
+   "lat": -19.93122,
+   "lng": -43.97707,
+   "geo": "bairro"
   },
   {
    "addedAt": "2026-12-24T23:59:00Z",
@@ -1452,7 +1575,10 @@
    "title": "Rua Monte Simplon, Nova Suíça",
    "total": 1941,
    "url": "https://www.vivareal.com.br/imovel/apartamento-1-quartos-nova-suissa-bairros-belo-horizonte-com-garagem-35m2-aluguel-RS1700-id-2925539424/",
-   "vagas": 1
+   "vagas": 1,
+   "lat": -19.93122,
+   "lng": -43.97707,
+   "geo": "bairro"
   },
   {
    "addedAt": "2026-12-24T23:59:00Z",
@@ -1486,7 +1612,10 @@
    "tipo": "Kitnet",
    "title": "Kitnet de 35 m², Nova Suíça (rua não informada)",
    "total": 1150,
-   "url": "https://www.vivareal.com.br/imovel/kitnet-1-quartos-nova-suissa-bairros-belo-horizonte-35m2-aluguel-RS1100-id-2925543995/"
+   "url": "https://www.vivareal.com.br/imovel/kitnet-1-quartos-nova-suissa-bairros-belo-horizonte-35m2-aluguel-RS1100-id-2925543995/",
+   "lat": -19.93122,
+   "lng": -43.97707,
+   "geo": "bairro"
   },
   {
    "addedAt": "2026-12-24T23:59:00Z",
@@ -1520,7 +1649,10 @@
    "tipo": "Casa",
    "title": "Casa de 80 m², Nova Suíça (rua não informada)",
    "total": 2000,
-   "url": "https://www.vivareal.com.br/imovel/casa-2-quartos-nova-suissa-bairros-belo-horizonte-80m2-aluguel-RS2000-id-2926639161/"
+   "url": "https://www.vivareal.com.br/imovel/casa-2-quartos-nova-suissa-bairros-belo-horizonte-80m2-aluguel-RS2000-id-2926639161/",
+   "lat": -19.93122,
+   "lng": -43.97707,
+   "geo": "bairro"
   },
   {
    "addedAt": "2026-12-24T23:59:00Z",
@@ -1555,7 +1687,10 @@
    "tipo": "Kitnet",
    "title": "Rua Helena Mesquita, Nova Suíça (20 m², sem vaga)",
    "total": 1920,
-   "url": "https://www.vivareal.com.br/imovel/kitnet-1-quartos-nova-suissa-bairros-belo-horizonte-20m2-aluguel-RS1700-id-2926661439/"
+   "url": "https://www.vivareal.com.br/imovel/kitnet-1-quartos-nova-suissa-bairros-belo-horizonte-20m2-aluguel-RS1700-id-2926661439/",
+   "lat": -19.93122,
+   "lng": -43.97707,
+   "geo": "bairro"
   },
   {
    "addedAt": "2026-12-24T23:59:00Z",
@@ -1590,7 +1725,10 @@
    "title": "Rua Helena Mesquita, Nova Suíça (20 m², com vaga)",
    "total": 1720,
    "url": "https://www.vivareal.com.br/imovel/kitnet-1-quartos-nova-suissa-bairros-belo-horizonte-com-garagem-20m2-aluguel-RS1700-id-2927665089/",
-   "vagas": 1
+   "vagas": 1,
+   "lat": -19.93122,
+   "lng": -43.97707,
+   "geo": "bairro"
   }
  ]
 }
