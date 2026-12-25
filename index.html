@@ -151,6 +151,62 @@ dialog .row{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
 @media(max-width:560px){dialog form{grid-template-columns:1fr}}
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--acc);color:var(--acc-ink);font-size:13px;padding:6px 12px;border-radius:8px;z-index:70;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:.92}
+/* votos, visitas, comparar, mapa, arrastar */
+.votes{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.vb{width:34px;height:30px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;color:var(--mute)}
+.vb svg{width:16px;height:16px}
+.vb.y[aria-pressed=true]{background:color-mix(in srgb,var(--ok) 16%,var(--card));border-color:var(--ok);color:var(--ok)}
+.vb.n[aria-pressed=true]{background:color-mix(in srgb,var(--red) 14%,var(--card));border-color:var(--red);color:var(--red)}
+.ov{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:500;padding:2px 8px 2px 6px;border-radius:999px;background:var(--soft)}
+.ov svg{width:13px;height:13px}.ov.y{color:var(--ok)}.ov.n{color:var(--red)}
+.rrow b .ov{font-weight:500}
+.tags-top{position:absolute;left:8px;top:12px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.tags-top .tag{position:static}
+.ph .tag.vis{background:#1f5fbf}
+.lbl{font-size:12px;font-weight:600;color:var(--mute);margin:2px 0 4px}
+.visit{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.seg2{display:flex;background:var(--soft);border-radius:8px;padding:3px;gap:2px}
+.seg2 button{flex:1;padding:6px 4px;border-radius:6px;font-size:13px;color:var(--mute)}
+.seg2 button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.vdate{height:38px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px;font-size:16px;color:var(--ink)}
+.d-heart{background:var(--ok)}.d-cal{background:#1f5fbf}
+.card.flash{box-shadow:0 0 0 3px var(--mag);transition:box-shadow .3s}
+.cmpbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:8px 8px 8px 14px;font-size:14px;font-weight:500;max-width:calc(100vw - 20px)}
+.cmpbar[hidden]{display:none}
+.cmpbar .btn{height:36px;padding:0 12px}
+.cmpbar .btn:disabled{opacity:.4}
+dialog.sheet{width:min(1100px,100vw);max-width:100vw;max-height:100dvh;height:auto;border-radius:14px}
+@media(max-width:700px){dialog.sheet{width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:2}
+#cmp-body{overflow:auto;max-height:calc(100dvh - 60px)}
+.ctab{border-collapse:separate;border-spacing:0;font-size:14px;min-width:100%}
+.ctab th,.ctab td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;min-width:150px}
+.ctab tr>th:first-child{position:sticky;left:0;background:var(--card);color:var(--mute);font-weight:500;min-width:110px;max-width:120px;z-index:1}
+.ctab tr:first-child th{vertical-align:bottom}
+.ctab td.best{font-weight:700;color:var(--ok)}
+.ctab .card{background:none;border:0;border-radius:0}
+.ctab .card::before{height:3px;top:0}
+.cimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:var(--soft);display:block;margin-top:6px}
+.ct{font-weight:600;font-size:13.5px;margin-top:6px;line-height:1.3}
+.cl{display:flex;gap:2px;margin-top:2px}
+.ctab .ov{margin:0 4px 4px 0}
+#map{height:calc(100dvh - 160px);min-height:360px;border-radius:12px;border:1px solid var(--line);overflow:hidden;background:var(--soft)}
+.mapnote{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-top:8px}
+.pin{display:inline-block;transform:translate(-50%,-50%);white-space:nowrap;background:#fff;color:#171717;border:1.5px solid #8a8a8a;border-radius:7px;padding:2px 6px;font:600 12px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.pin.c-amarelo{background:#e8b400;border-color:#a67f00}.pin.c-magenta{background:#c2187f;border-color:#8a0f5a;color:#fff}.pin.c-vermelho{background:#fff;border-color:#c93a25;color:#c93a25;opacity:.75}
+.pin.both{outline:2px solid #2f7d4f;outline-offset:1px}
+.pin.ref{background:#171717;color:#fff;border-color:#171717}
+.pop img{width:100%;height:120px;object-fit:cover;border-radius:6px;margin-bottom:6px;display:block}
+.pop .f{color:#666;font-size:12px}
+.pop .btn{margin-top:8px;height:32px;font-size:13px;width:100%;background:#171717;color:#fff;border:0;border-radius:7px}
+.leaflet-container{font:inherit}
+.grip{width:30px;height:34px;display:grid;place-items:center;color:var(--mute);cursor:grab;touch-action:none}
+.rrow .grip{grid-row:span 1}
+.rrow{grid-template-columns:30px 22px 72px minmax(0,1fr) auto}
+@media(max-width:560px){.rrow{grid-template-columns:28px 20px 60px minmax(0,1fr)}.rrow .ctl{grid-column:1/-1}}
+#rlist>li.dragging{opacity:.55}
+body.is-dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
+@media(max-width:430px){.brand{display:none}.row1 .seg{margin-right:auto}.seg a{padding:6px 10px}}
 </style>
 </head>
 <body>
@@ -160,10 +216,10 @@ dialog .row{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
   <div class="wrap">
     <div class="row1">
       <span class="brand">Aluguel BH</span>
-      <nav class="seg" aria-label="Abas"><a href="#anuncios" id="t-anuncios">Anúncios</a><a href="#ranking" id="t-ranking">Ranking <small id="nrank"></small></a></nav>
+      <nav class="seg" aria-label="Abas"><a href="#anuncios" id="t-anuncios">Anúncios</a><a href="#ranking" id="t-ranking">Ranking <small id="nrank"></small></a><a href="#mapa" id="t-mapa">Mapa</a></nav>
       <button class="icon" id="fbtn" type="button" aria-label="Buscar e ordenar" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
       <details class="menu" id="menu"><summary class="icon" aria-label="Mais opções"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></summary>
-        <div class="pop"><button id="addbtn" type="button"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Adicionar anúncio</button><button id="impbtn" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Importar anúncios novos</button></div>
+        <div class="pop"><button id="mebtn" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span id="mebtn-l">Quem é você?</span></button><button id="addbtn" type="button"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Adicionar anúncio</button><button id="impbtn" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Importar anúncios novos</button></div>
       </details>
       <input id="impfile" type="file" accept=".json,application/json" multiple hidden>
     </div>
@@ -182,6 +238,7 @@ dialog .row{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
         <option value="ns">Perto da Nova Suíça</option>
         <option value="work">Perto do trabalho</option>
         <option value="area">Maior área</option>
+        <option value="m2">Menor preço por m²</option>
         <option value="new">Mais recentes</option>
       </select>
     </div>
@@ -192,8 +249,12 @@ dialog .row{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
   <div id="msg"></div>
   <section id="v-anuncios"><ul class="grid" id="grid"></ul></section>
   <section id="v-ranking" hidden><ol class="grid" id="rlist"></ol></section>
+  <section id="v-mapa" hidden><div id="map"></div><div class="mapnote"><span id="mapcount"></span><span>Posições aproximadas · círculos de 5 km</span></div></section>
 </main>
 <div class="toast" id="toast" aria-live="polite"></div>
+<div class="cmpbar" id="cmpbar" hidden><span id="cmpbar-t"></span><button class="btn" type="button" id="cmpbar-clear">Limpar</button><button class="btn pri" type="button" id="cmpbar-go">Comparar</button></div>
+<dialog id="cmp" class="sheet"><div class="sheet-h"><b>Comparar</b><button class="ib" id="cmp-close" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div><div id="cmp-body"></div></dialog>
+<dialog id="who"><form id="who-form" method="dialog" style="display:flex;flex-direction:column;gap:10px"><h2>Quem é você?</h2><p style="margin:0;color:var(--mute);font-size:14px">Assim cada um tem o próprio voto neste aparelho.</p><div id="who-list" style="display:flex;gap:8px;flex-wrap:wrap"></div><div style="display:flex;gap:8px"><input id="who-name" placeholder="Outro nome" style="flex:1"><button class="btn" type="submit">Ok</button></div></form></dialog>
 
 <dialog id="dlg">
   <form id="addForm" method="dialog">
@@ -218,6 +279,6 @@ dialog .row{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
 </dialog>
 
 <script src="config.js"></script>
-<script type="module" src="app.js?v=5"></script>
+<script type="module" src="app.js?v=6"></script>
 </body>
 </html>
