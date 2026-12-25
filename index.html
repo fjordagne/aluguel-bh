@@ -72,8 +72,8 @@ main{padding:14px 0 40px}
 .card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;z-index:2}
 .card.c-amarelo::before{background:var(--yel)}.card.c-magenta::before{background:var(--mag)}.card.c-vermelho::before{background:var(--red)}
 .card.c-vermelho .ph,.card.c-vermelho .main{opacity:.5}
-.ph{position:relative;aspect-ratio:16/10;background:var(--soft)}
-.sc{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.ph{position:relative;aspect-ratio:16/10;background:var(--soft);overflow:hidden}
+.sc{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .sc::-webkit-scrollbar{display:none}
 .sc img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;cursor:zoom-in;background:var(--soft)}
 .ph .nav{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.92);color:#111;display:grid;place-items:center;opacity:0;transition:opacity .15s}
@@ -218,6 +218,6 @@ dialog .row{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
 </dialog>
 
 <script src="config.js"></script>
-<script type="module" src="app.js?v=3"></script>
+<script type="module" src="app.js?v=4"></script>
 </body>
 </html>
